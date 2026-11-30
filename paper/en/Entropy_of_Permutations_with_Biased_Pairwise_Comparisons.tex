@@ -1,0 +1,297 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=26mm,bottom=23mm,headsep=5mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\usepackage{xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{172631}
+\definecolor{teal}{HTML}{186564}
+\definecolor{muted}{HTML}{4B5D65}
+\definecolor{rulecol}{HTML}{A9C5C2}
+\definecolor{boxcol}{HTML}{EFF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Entropy of Permutations with Biased Pairwise Comparisons},pdfsubject={The sharp leading constant for transitive pairwise majorities and a quadratic entropy bound for general tournaments},pdfauthor={Bjoern Z. (project initiator)},pdfkeywords={random permutations, Shannon entropy, pairwise comparisons, linear extensions, partially ordered sets}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}Entropy of Permutations with Biased Pairwise Comparisons}
+\fancyhead[R]{\sffamily\small\color{muted}Working paper}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Balanced Pairs Research Project\enspace·\enspace30 November 2026}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height\headrulewidth\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.0pt plus 0.5pt minus 0.3pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\headheight}{25pt}\addtolength{\topmargin}{-10pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sec}[2]{\phantomsection\pdfbookmark[0]{#2}{sec#1}\noindent{\sffamily\large\color{teal}\bfseries #1\quad #2\par}\vspace{2pt}}
+\newcommand{\subt}[1]{\par\smallskip{\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\tagg}[1]{\textsf{\color{teal}\bfseries #1}}
+\newcommand{\Pp}{\mathbb P}\newcommand{\E}{\mathbb E}\newcommand{\id}{\mathrm{id}}
+\newcommand{\refitem}[3]{\par\noindent\hangindent=7mm\hangafter=1\makebox[7mm][l]{\color{teal}\sffamily\bfseries[#1]}#2\enspace\href{#3}{\textsf{Source}}}
+\newcommand{\qedmark}{\hfill\ensuremath{\square}}
+\newcommand{\resbox}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{boxcol}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[L]{\sffamily\footnotesize\color{muted}Balanced Pairs Research Project\enspace·\enspace30 November 2026}\fancyfoot[R]{\sffamily\small\color{teal}\thepage}}
+\linespread{1.015}\begin{document}
+\color{ink}\raggedbottom
+\thispagestyle{first}\phantomsection\pdfbookmark[0]{The problem and main results}{start}
+{\sffamily\small\bfseries\color{teal}WORKING PAPER\hfill{\mdseries\color{muted}Project initiated by Bjoern~Z.}\par}
+\vspace{5pt}
+{\fontsize{30}{34}\selectfont\bfseries Entropy of Permutations with\\Biased Pairwise Comparisons\par}
+\vspace{4pt}
+{\sffamily\large\color{muted}How much do pairwise comparison probabilities tell us about an entire ordering?\par}
+\vspace{7pt}
+
+A random ordering of $k$ labels has $k!$ possible outcomes. How much uncertainty remains if one orientation of every pair is more likely than the other? We measure this uncertainty by the Shannon entropy
+\[
+H(X)=-\sum_{\pi\in S_k}\Pp(X=\pi)\ln\Pp(X=\pi).
+\]
+All logarithms are natural, with $0\ln0=0$. The uniform law $U_k$ has the largest possible entropy, $\ln(k!)$. We write $i\prec_X j$ when $i$ precedes $j$ in the sampled ordering.
+
+\resbox{\tagg{Theorem 1 · A fixed reference order.}
+Fix $0\le e<1/2$. Among all laws on $S_k$ that reverse each pair of a prescribed reference order with probability at most $e$, we have
+\[
+\lim_{k\to\infty}\ \sup_X\frac{H(X)}{\ln(k!)}=2e .
+\]
+Thus for $e=1/3$ at most two thirds of the maximum entropy can survive in the leading term. A mixture attains this fraction asymptotically.}
+
+\tagg{Theorem 2 · Arbitrary majority orientations.} Fix $0<\delta\le1/2$. Uniformly over random permutations $X$ satisfying $|\Pp(i\prec_X j)-1/2|\ge\delta$ for every pair, we have
+\[
+\limsup_{k\to\infty}\ \sup_X\frac{H(X)}{\ln(k!)}\le 1-4\delta^2.
+\]
+The majority orientations may contain directed cycles. When they are transitive, Theorem~1 gives the sharp fractional loss $2\delta$ with $e=1/2-\delta$. The optimal constant for arbitrary majorities remains open.
+
+\tagg{Application · Linear extensions.} For the order of $k$ marked elements in a uniformly sampled linear extension of a poset, Theorem~3 improves the entropy bound to $O(k\ln\ln(k+2))$ if every marked pair has comparison probability outside $[1/3,2/3]$. The fraction of $\ln(k!)$ retained then tends to zero.
+\newpage
+
+\Sec{1}{Recovering a rank from noisy comparisons}
+Consider one insertion. Let the true rank $R$ be uniform on the $q$ possible positions. An observation $Y$ supplies one bit $D_j(Y)$ for each threshold $j=1,\ldots,q-1$. Suppose that for all $r,j$,
+\begin{equation}
+\Pp\!\left(D_j(Y)\ne \mathbf 1_{\{R>j\}}\mid R=r\right)\le e. \label{eq:bit}
+\end{equation}
+The errors may have arbitrary dependence.
+
+\tagg{Lemma 1.} For any $e$ satisfying \eqref{eq:bit}, choose $0<a<1/2$ and put $T_0=0$ and
+\[
+T_s=\sum_{d=1}^s\left[(1-e)\ln(1-a/d)+e\ln(1-(1-a)/d)\right].
+\]
+The mutual information $I(R;Y)=H(R)-H(R\mid Y)$ satisfies
+\begin{equation}
+I(R;Y)\ge J_q(a,e):=\ln q+\frac2q\sum_{s=0}^{q-1}T_s. \label{eq:J}
+\end{equation}
+
+\textit{Proof.} Set $x_j=j+a$ if $D_j=1$, and $x_j=j+1-a$ if $D_j=0$. Exactly one $x_j$ lies between each two consecutive integers from 1 to $q$. Define
+\[
+v_r(Y)=\frac{\prod_{j=1}^{q-1}(r-x_j)}{\prod_{1\le i\le q,\,i\ne r}(r-i)}.
+\]
+The numerator and denominator have the same number of negative factors, so each $v_r$ is positive. The weights sum to one by the partial fraction identity
+\[
+\frac{\prod_{j=1}^{q-1}(z-x_j)}{\prod_{i=1}^{q}(z-i)}=\sum_{r=1}^{q}\frac{v_r}{z-r}.
+\]
+Indeed, multiply by $z$ and let $z\to\infty$. In our application $Y$ has finite range. For each $y$ with $\Pp(Y=y)>0$, the conditional law of the rank has nonnegative relative entropy with respect to $v(y)$. The cross-entropy bound therefore holds for each such $y$. Averaging over $Y$ gives $H(R\mid Y)\le-\E\ln v_R(Y)$.
+
+For $j<r$ pair the numerator factor with $r-j$, and for $j\ge r$ pair it with $r-(j+1)$. If the denominator has absolute value $d$, the absolute value of the ratio is $1-a/d$ for a correct answer and $1-(1-a)/d$ for an incorrect one. The first is larger because $a<1/2$. Conditional on $R=r$, summing the logarithms and using \eqref{eq:bit} gives an expected log weight of at least $T_{r-1}+T_{q-r}$. Averaging over the uniform rank proves \eqref{eq:J}.\qedmark
+
+\subt{Example}
+Take $q=3$ and $a=1/4$. The observed bits can be $(0,1)$, although no rank agrees with both. The intermediate points are then $7/4$ and $9/4$, and the formula gives the probability vector $(15/32,\,1/16,\,15/32)$.
+\newpage
+
+\Sec{2}{From one rank to the full permutation}
+Take $(1,\ldots,k)$ as the reference order. Independently of $X$, choose a uniform bijection $\tau$ and use it to relabel the elements. Let $\Sigma$ be the relabeled reference order and $Y=\tau(X)$ the relabeled observation. Each is marginally uniform on $S_k$. Given $\Sigma$, the relabeling is fixed, so
+\begin{equation}
+I(\Sigma;Y)=\ln(k!)-H(X)=:\mathcal D_k(X). \label{eq:I}
+\end{equation}
+The quantity $\mathcal D_k(X)$ is the relative entropy of the law of $X$ with respect to $U_k$.
+
+Reconstruct $\Sigma$ by inserting the new labels $1,2,\ldots,k$ in turn. Let $R_q$ be the true insertion rank of $q$ and $B_{q-1}$ the true order of the first $q-1$ labels. Fix $B_{q-1}=b$. Under this conditional law, $R_q$ is uniform on $[q]$. The bit $D_j(Y,b)$ equals one exactly when $q$ follows the $j$th label of $b$ in $Y$. For each fixed $\Sigma$ the original pair is determined, and its error probability is at most $e$. Averaging over the values of $\Sigma$ compatible with $b$ and $R_q=r$ gives \eqref{eq:bit} under the conditional law. Apply Lemma~1 to this law and average over $b$. The chain rule for mutual information gives
+\begin{equation}
+\mathcal D_k(X)=\sum_{q=2}^{k} I(R_q;Y\mid B_{q-1})
+  \ \ge\sum_{q=2}^{k}J_q(a_q,e) . \label{eq:sum}
+\end{equation}
+The parameter $a_q\in(0,1/2)$ may vary with the insertion step. The Lean proof of \eqref{eq:sum} uses induction on the word length, removing the label at a uniformly chosen reference position.
+
+\subt{A finite bound}
+For fixed $a$, write $\beta=(1-e)a+e(1-a)$ and $C=-(1-e)\ln(1-a)-e\ln a$. On each nonempty side of the rank, the first factor contributes at most $C$ to the expected negative logarithm. For $0\le e\le1$, the weights $1-e,e$ are nonnegative. For $d\ge2$, convexity in $x\in[0,1]$ gives
+\[
+-\ln(1-x/d)\le x\ln\big(d/(d-1)\big).
+\]
+By telescoping, a side of length $s\ge1$ contributes at most $C+\beta\ln s$. Averaged over the $q$ possible ranks, the two sides together contribute at most
+\[
+2C(1-1/q)+\frac{2\beta}{q}\ln((q-1)!)
+\ \le\ 2(C-\beta)(1-1/q)+2\beta\ln q .
+\]
+Here we used $\ln((q-1)!)\le\int_1^q\ln x\,dx$. Since $C\ge\beta$, summing over $q$ in \eqref{eq:sum} gives
+\begin{equation}
+\mathcal D_k(X)\ge (1-2e)(1-2a)\ln(k!)-2(C-\beta)(k-1). \label{eq:finite}
+\end{equation}
+\newpage
+
+\Sec{3}{Sharpness and the contribution of a single pair}
+For fixed $a$, divide \eqref{eq:finite} by $\ln(k!)$ and let $k\to\infty$. The last term vanishes. Letting $a\downarrow0$ then gives the upper bound $2e$ on the limiting normalized entropy in Theorem~1. For a finite version, take $k\ge8$ and $a=1/\ln k$. Since $C=e\ln\ln k+O(1)$ and $\ln(k!)\le k\ln k$, we obtain
+\[
+H(X)\le 2e\ln(k!)+2ek\ln\ln k+O(k),
+\]
+with an absolute constant in the remainder.
+
+\tagg{Example attaining the leading term.} With probability $1-2e$ take the reference order, and with probability $2e$ draw a uniform permutation. Each pair is reversed with probability $e$. Concavity of entropy gives $H(X)\ge2e\ln(k!)$. Together with the upper bound this proves the limit in Theorem~1. For $e=1/3$ the mixture chooses the reference order one third of the time and samples uniformly the other two thirds. This mixture gives the known upper bound on the possible loss coefficient [1, 2].\qedmark
+
+\subt{An arbitrary reference order}
+For Theorem~2, start with any reference order, label its elements $1,\ldots,k$ in that order, and write $p_{ij}=\Pp(j\prec_X i)$ for $i<j$. For distance $D\ge1$ define two weights
+\begin{align*}
+u_a(D)&=\frac{2}{D(D+1)}\sum_{d=1}^D d\ln\frac d{d-a},\\
+v_a(D)&=\frac{2}{D(D+1)}\sum_{d=1}^D d\ln\frac{d-a}{d-1+a}.
+\end{align*}
+
+\tagg{Lemma 2.} For every law and every reference order,
+\begin{equation}
+H(X)\le\sum_{i<j}\left[u_a(j-i)+p_{ij}v_a(j-i)\right]. \label{eq:weight}
+\end{equation}
+
+\textit{Proof.} As on page~2, the sum of the expected negative log rank weights bounds $H(\Sigma\mid Y)=H(X)$ from above. Each original pair contributes exactly one factor, when the later of its two labels arrives. The arrival order is uniform and independent of $X$. The reference interval $[i,j]$ contains $D+1$ labels. Within this interval the two arrival positions of the endpoints form a uniform two-element subset. Write $d+1$ for the later position. Then $\Pp(d=h)=2h/[D(D+1)]$ for $1\le h\le D$, and exactly $d-1$ interior labels have already arrived. The pair is reversed with probability $p_{ij}$ independently of $d$. Its expected contribution is exactly the corresponding summand in \eqref{eq:weight}.\qedmark
+\newpage
+
+\Sec{4}{An optimal reference order for cyclic majorities}
+For a fixed reference order, write $b_{ij}=\Pp(i\prec_X j)-1/2$ for the signed bias of a forward pair. Choose a reference order maximizing the sum of these biases over all forward pairs. This weighted Kemeny order is optimal on each of its contiguous intervals $I$, since reordering the labels in $I$ preserves the orientation of every other pair.
+
+One possible order on $I$ is the restriction of an independent sample from the law of $X$. The expected contribution of a pair $i<j$ is then $b_{ij}(1/2+b_{ij})-b_{ij}(1/2-b_{ij})=2b_{ij}^2$. Thus every interval satisfies
+\begin{equation}
+\sum_{i<j\,\in I}\big(b_{ij}-2b_{ij}^2\big)\ge0. \label{eq:int}
+\end{equation}
+
+\subt{From intervals to distance weights}
+For every nonnegative, nonincreasing, discretely convex sequence $f(1),f(2),\ldots$ tending to zero,
+\[
+f(D)=\sum_{\ell>D}(\ell-D)\,[f(\ell-1)-2f(\ell)+f(\ell+1)] .
+\]
+This follows by telescoping twice. Write $f(D)=\sum_{t\ge D}(f(t)-f(t+1))$ and expand each first difference in turn. All terms in the resulting double series are nonnegative, so the sums can be interchanged. For each length $\ell$, take all integer intervals of that length and intersect them with $[1,k]$, retaining multiplicities. A pair at distance $D$ belongs to exactly $(\ell-D)_+$ of these intervals, including pairs near the ends of the order. Sum \eqref{eq:int} with the nonnegative second differences as coefficients to obtain
+\begin{equation}
+\sum_{i<j} b_{ij}f(j-i)\ \ge\ 2\sum_{i<j} b_{ij}^2 f(j-i).\label{eq:tri}
+\end{equation}
+
+\subt{Discrete convexity of the weight}
+Writing the logarithms in the definition of $v_a$ as integrals gives
+\[
+v_a(D)=2\int_a^{1-a}\frac1{D+1}
+\left(1+\frac{x}{D}\sum_{d=1}^{D}\frac1{d-x}\right)dx .
+\]
+The factors in the integrand are positive mixtures of the sequences $t^{D-1}$ with $t\in[0,1]$. For the first factor, $1/(D+1)=\int_0^1 t^{D-1}t\,dt$. For the second, use $1/(d-x)=\int_0^1 t^{d-1}t^{-x}\,dt$ and
+\[
+\frac1D\sum_{d=1}^{D}t^{d-1}=\frac1{1-t}\int_t^1 u^{D-1}\,du.
+\]
+Products and positive sums of these mixtures are again moment sequences on $[0,1]$. Each is nonincreasing and discretely convex, since $0\le t\le1$ and $t^{D-1}(1-t)^2\ge0$. The integral formula and $1/(d-x)\le1/a$ also give $v_a(D)=O_a(1/D)$. Thus \eqref{eq:tri} applies to $v_a$.
+\newpage
+
+\Sec{5}{The quadratic bound and a consequence for antichains}
+Under the hypothesis of Theorem~2, $b_{ij}^2\ge\delta^2$. Substitute $p_{ij}=1/2-b_{ij}$ in \eqref{eq:weight} and apply \eqref{eq:tri} to $v_a$. With $e_*=1/2-2\delta^2$ we get
+\[
+H(X)\le\sum_{i<j}\left[u_a(j-i)+e_*v_a(j-i)\right].
+\]
+For $0\le e\le1$, consider an auxiliary law that selects the reverse reference order with probability $e$ and the reference order otherwise. It has $p_{ij}=e$ for every pair. Compute the expected sum of the negative log rank weights in two ways. Grouping by pairs, the proof of Lemma~2 gives the left side below. Grouping by insertions, rank $r$ at step $q$ contributes exactly $-T_{r-1}-T_{q-r}$ in expectation, since each comparison has error probability $e$ even for a fixed insertion history. The rank is uniform. With $T_s$ as in Lemma~1 this gives
+\[
+\sum_{i<j}\big[u_a(j-i)+e\,v_a(j-i)\big]
+ =-\sum_{q=2}^k\frac{2}{q}\sum_{s=0}^{q-1}T_s .
+\]
+Now set $e=e_*\in[0,1]$. The estimate on page~3 just before \eqref{eq:finite} applies to this same sum and yields \eqref{eq:finite} with $e_*$. Taking $k\to\infty$ and then $a\downarrow0$ gives a fractional loss of $1-2e_*=4\delta^2$, proving Theorem~2.\qedmark
+
+For $a=1/4$, the quantity $2(C-\beta)$ is an increasing affine function of the error probability. At $1/2$ its value is $-\ln(3/16)-1<0.68$. In particular, for every $k\ge2$,
+\begin{equation}
+\mathcal D_k(X)\ge 2\delta^2\ln(k!)-0.68(k-1). \label{eq:nonas}
+\end{equation}
+
+\subt{Application to the 1/3--2/3 conjecture}
+Let $A$ be an antichain of $k$ marked elements in a finite poset $P$. Sample a uniform linear extension of all of $P$, and read off the order $X_A$ of the marks. If no pair in $A$ has comparison probability in $[1/3,2/3]$, the majority orientation of every pair occurs with probability \emph{strictly} greater than $2/3$. A directed triangle would then have more than two forward arcs in expectation, although each ordering satisfies at most two of its arcs. The majority tournament therefore contains no directed triangle and is transitive. Theorem~1 with $e=1/3$ gives
+\[
+\mathcal D_k(X_A)\ge (1/3-o(1))\ln(k!).
+\]
+This suggests a criterion. If the part of $P$ outside a large marked antichain forces a smaller entropy deficit than this bound, the antichain contains a balanced pair under the original law on extensions. In fact, $\mathcal D_k(X_A)=O(k)$ already gives a nearly fair pair by \eqref{eq:nonas}, since the minimum distance of a pairwise probability from $1/2$ is then $O(1/\sqrt{\ln k})$.
+
+To prove the conjecture one would need to find a suitable antichain or a balanced pair in every finite poset that is not a chain. How to make that choice remains open. The next two pages use the geometry of linear extensions to sharpen the entropy bound for the order of marked elements.
+\newpage
+
+\Sec{6}{A stronger bound for linear extensions}
+The sharpness example on page~4 uses an unrestricted law on permutations. The order of marked elements in a uniform linear extension has additional geometric structure. For the pairwise biases that arise in the 1/3--2/3 conjecture, this yields a smaller entropy bound.
+
+\tagg{Theorem 3 · Marked elements of a poset.} Fix $0<q_0<\mathrm e^{-1}$. Mark $k\ge2$ distinct elements of any finite poset $P$. Suppose that for every pair of marks, the less likely orientation has probability at most $q_0$ in a uniform linear extension of $P$. Then the order $X_A$ of the marked elements satisfies
+\begin{equation}
+H(X_A)\le \kappa_{q_0}\,k\big[1+\ln\ln(k+2)\big]. \label{eq:geom}
+\end{equation}
+The constant depends only on $q_0$, regardless of the number of unmarked elements. In particular, for $q_0=1/3$ the normalized entropy $H(X_A)/\ln(k!)$ tends uniformly to zero. The marked elements may include comparable pairs.
+
+\textit{Proof.} Sample a point $T$ uniformly from the order polytope
+\[
+\mathcal O(P)=\big\{t\in[0,1]^P:t_x\le t_y\text{ whenever }x<_P y\big\}.
+\]
+Almost surely its coordinates are distinct. Their order is a uniform linear extension, since each admissible ordering describes a simplex of the same volume [4]. The difference of any two distinct coordinates has a log-concave density, being a one-dimensional projection of the uniform measure on the polytope. Its distribution and survival functions are also log-concave by Prékopa's marginalization theorem [6, Theorem~6]. See also Brascamp and Lieb [5].
+
+\subt{The sign of the mean and the size of the tails}
+For a log-concave density with mean $\mu$ and standard deviation $\sigma>0$, Aires, Chan, Pak and Panova [7, Lemma~5.2, (5.1)] prove the related bound $\min\{\Pp(V<0),\Pp(V>0)\}\ge \mathrm e^{-1}-|\mu|/\sigma$. Here we also determine the sign of $\mu$, which the proof will need.
+
+Orient a difference $V$ so that $\rho=\Pp(V<0)\le q_0$. If $\rho>0$, both half-lines carry positive mass, so $0$ is in the interior of the interval of support. The log-concave density $f$ is continuous and positive there. Hence the distribution function $F$ is differentiable at zero with $F'(0)=f(0)>0$. Set $t=f(0)/\rho$. The tangent to $\ln F$ gives $F(s)\le \rho\exp(ts)$. Integrating $F$ for $s<0$ and $1-F$ for $0<s<\ln(1/\rho)/t$ yields
+\[
+\E V_-\le \rho/t,\qquad \E V_+\ge [\ln(1/\rho)-1+\rho]/t.
+\]
+It follows that $\mu=\E V>0$ and $\E|V|\le K\mu$ with $K=1+2q_0/[\ln(1/q_0)-1]$. For $\rho=0$ these conclusions follow directly.
+
+By Markov's inequality, the survival functions of both $V$ and $-V$ are at least $3/4$ at $-4K\mu$ and at most $1/4$ at $4K\mu$. Log-concavity extends this decay exponentially to the right. Hence there are constants $\lambda,\kappa>0$ depending only on $q_0$ such that
+\begin{equation}
+\Pp(|V|>u\mu)\le \kappa\exp(-\lambda u)\qquad (u\ge0). \label{eq:tail}
+\end{equation}
+\newpage
+
+\Sec{7}{Insertion at nearby expected times}
+For another coordinate difference $W$ with $\nu=\E W>0$, write $f_W$ for its density and $S(s)=\Pp(W>s)$. For $s<\nu$ with $f_W(s)>0$, the tangent to $\ln S$ bounds its graph from above. For $u\ge0$ this gives $S(s+u)\le S(s)\exp[-uf_W(s)/S(s)]$. Consequently,
+\[
+\nu-s\le \E(W-s)_+\le S(s)^2/f_W(s),\qquad
+\Pp(|W|\le h)\le \frac{2h}{\nu-h}\quad(0<h<\nu).
+\]
+The last inequality follows from the density bound just obtained, $f_W(s)\le1/(\nu-s)$, which holds almost everywhere on $[-h,h]$.
+
+Sort the $m$ currently marked elements by expected coordinate. These expectations are pairwise distinct by the sign argument on page~7. Choose a pair $x,y$ with minimum gap $d=|\E T_y-\E T_x|>0$, using a fixed rule to break ties. If a third mark $z$ is $j$ positions from $x$ in this list, then $\nu=|\E T_z-\E T_x|\ge jd$. Orient the differences $V=T_y-T_x$ and $W=T_z-T_x$ individually, reversing their signs if necessary so that both means are positive.
+
+If $z$ lies between $x$ and $y$ in the sampled word, then $|W|\le|V|$. Put $u=L\ln(j+1)$ with fixed $L\ge 2/\lambda$. When $u<j$, the union bound for $|V|>ud$ and $|W|\le ud$ gives
+\[
+\Pp(z\text{ lies between }x\text{ and }y)\le \kappa\exp(-\lambda u)+\frac{2u}{j-u}
+\le B\frac{\ln(\mathrm e+j)}{1+j}.
+\]
+For all sufficiently large $j$ we have $u\le j/2$. For the finitely many remaining $j$, use the trivial probability bound of one. There are at most two marks at each distance $j$ in the list. The absolute rank difference $D$ between $x$ and $y$ among the $m$ marks equals one plus the number of intervening marks. Summing gives $\E D\le G[1+\ln^2(m+2)]$.
+
+Remove the mark from $x$, keeping the underlying poset fixed. The shorter word of marks, the sign of the rank difference relative to $y$, and its magnitude $D$ determine the longer word. For a positive integer-valued $D$ of mean $M$, we have $H(D)\le1+\ln M$. For $M>1$, compare its entropy with that of the geometric law of mean $M$ and use $(M-1)\ln(M/(M-1))\le1$. For $M=1$ the magnitude is constant. Since $1+\ln M$ increases with $M$, an upper bound for $\E D$ suffices. The sign contributes at most $\ln2$. The additional conditional entropy is therefore $O_{q_0}(1+\ln\ln(m+2))$. Repeat the deterministic choice of marks until one remains. The law on the full order polytope stays fixed throughout. The chain rule for entropy gives \eqref{eq:geom}.\qedmark
+
+\newpage
+\Sec{8}{Related work and references}
+\fontsize{10.6}{11.85}\selectfont\setlength{\parskip}{1.5pt}
+Leighton and Moitra [1] studied the entropy loss when all pairwise majorities agree with a fixed order. Their mixture with a uniform permutation gives an upper bound on the loss one can force. Acan, Devlin and Kahn [2] proved an entropy gap for an arbitrary majority tournament. In the transitive case, their Theorem~2 gives a loss with coefficient $\delta^2/8$ relative to $k\log_2 k$. Their introduction identifies $2\delta$ as the limit on the loss coefficient imposed by the mixture example.
+
+Theorem~1 attains this limit in the leading term. Theorem~2 gives a quadratic loss for arbitrary tournaments. The coefficients can be compared across logarithm bases because the entropy and its reference value scale by the same factor and $\ln(k!)\sim k\ln k$.
+
+The algebraic construction in Lemma~1 uses a classical property of interlacing nodes. Positive residues summing to one also occur in the discrete Markov--Krein correspondence [3]. Here the residues supply weights for noisy threshold comparisons.
+
+A result on individual pairs closely related to Theorem~3 is due to Aires, Chan, Pak and Panova [7, Proposition~6.2]. Every antichain $B$ with $|B|\ge2$ contains a pair whose balance (the probability of its less likely orientation) is at least $\mathrm e^{-1}-4\sqrt3\,H(B)/|B|^2$, where $H(B)$ is the range of the expected ranks in $B$. For $X\subseteq P$, Aires and Kahn [8, Theorem~2.10] show that if $\sum_{x\in X}\mathrm{win}(x)/n\to\infty$, then some pair in $X$ has balance $>1/\mathrm e-o(1)$. Here $n=|P|$ is the size of the entire poset and $\mathrm{win}(x)$ is the expected difference between the bounding successor and predecessor ranks, with boundary values $n+1$ and $0$. For distinct $x,y$ and $\varepsilon>0$, their Corollary~5.1(c) gives the anti-concentration bound $\Pp(|T_x-T_y|\le\varepsilon\,\mathrm{Win}(x)/12)<\varepsilon$, where $\mathrm{Win}(x)=\mathrm{win}(x)/(n+1)$. These results concern pairs. Theorem~3 bounds the entropy of the entire induced order on the marks.
+
+\subt{Verification and formalization}
+\begingroup\fontsize{10}{11.4}\selectfont
+Within the project, independent calculations checked the rank factors, the conditioning under random relabeling, and the interval argument for general majorities. Finite examples with cyclic majorities and exact rational checks of the rank weights supplement the proofs. Theorem~3 was derived later in the project. The checks were AI-assisted. The Lean~4 formalization with mathlib~v4.36.0 covers the rank weights, Lemma~1, and \eqref{eq:sum} and \eqref{eq:finite} for every law that reverses each pair of a fixed reference order with probability at most $e$. It also proves \eqref{eq:sum} for step-dependent $a_q$. Lemma~2, \eqref{eq:weight}, holds for every reference order. As in \eqref{eq:sum}, the induction removes a uniformly chosen label. Lean also proves the sum identity on page~6 and the deduction of \eqref{eq:finite} from the pair-sum bound for $e\in[0,1]$, as well as \eqref{eq:int} with one reference for all intervals and \eqref{eq:tri} for that same reference. For $v_a$, Lean proves nonnegativity directly and obtains monotonicity and discrete convexity from the weighted-average recurrence. The paper uses moment sequences on page~5. The formal proofs include the pair-sum bound, \eqref{eq:finite} with $e_*$, Theorem~2 and \eqref{eq:nonas}. With Theorem~1 (including the limit and the sharpness example) and Theorem~3, all theorems, lemmas and numbered inequalities have been proved in Lean. The formal proof of Theorem~3 avoids densities by applying Brunn--Minkowski to half-space cuts of the order polytope in place of Prékopa's marginalization theorem. A secant bound gives the small-ball estimate. The Lean proof of Prékopa--Leindler is due to Jonathan Ho~[9]. Independent expert review is pending. Priority remains open. We make no claim of first publication.
+
+\par\endgroup
+\subt{References}
+\fontsize{9.8}{11}\selectfont\setlength{\parskip}{0.3pt}
+\refitem{1}{Tom Leighton and Ankur Moitra. \textit{On Entropy and Extensions of Posets}. Manuscript, 2011. See the construction in the proof of Claim~4.14.}{https://people.csail.mit.edu/moitra/docs/poset.pdf}
+
+\refitem{2}{Hüseyin Acan, Pat Devlin and Jeff Kahn. \textit{Proof of an entropy conjecture of Leighton and Moitra}. Journal of Combinatorial Theory, Series A, vol.~161. Theorems~1 and~2, arXiv:1701.04321v2.}{https://arxiv.org/pdf/1701.04321}
+
+\refitem{3}{Jacques Faraut and Faiza Fourati. \textit{Markov-Krein transform}. Manuscript, April 2014. Finite interlacing nodes, pp.~25--26.}{https://webusers.imj-prg.fr/~jacques.faraut/Markov-Krein.pdf}
+
+\refitem{4}{Richard P. Stanley. \textit{Two Poset Polytopes}. Discrete \& Computational Geometry 1 (1986), 9--23.}{https://math.mit.edu/~rstan/pubs/pubfiles/66.pdf}
+
+\refitem{5}{Herm Jan Brascamp and Elliott H. Lieb. \textit{On extensions of the Brunn-Minkowski and Prékopa-Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation}. Journal of Functional Analysis 22 (1976), 366--389.}{https://doi.org/10.1016/0022-1236(76)90004-5}
+
+\refitem{6}{András Prékopa. \textit{On logarithmic concave measures and functions}. Acta Scientiarum Mathematicarum (Szeged) 34 (1973), 335--343, Theorem~6.}{https://acta.bibl.u-szeged.hu/14411/}
+
+\refitem{7}{Max Aires, Swee Hong Chan, Igor Pak and Greta Panova. \textit{Breaking the Infinite Barrier in the $\tfrac13$--$\tfrac23$ Conjecture}. arXiv:2609.30888v2 (2026), Lemma~5.2 and Proposition~6.2.}{https://arxiv.org/pdf/2609.30888v2}
+
+\refitem{8}{Max Aires and Jeff Kahn. \textit{Balancing Extensions in Posets of Large Width}. arXiv:2509.11549v1 (2025), Theorem~2.10 and Corollary~5.1(c).}{https://arxiv.org/pdf/2509.11549v1}
+
+\refitem{9}{Jonathan Ho. \textit{hojonathanho/isoperimetric}. Prékopa--Leindler in Lean, commit \texttt{29768f8b}.}{https://github.com/hojonathanho/isoperimetric/tree/29768f8beeaf17295cdf3853d37da35d7e2b0a5f}
+
+\end{document}

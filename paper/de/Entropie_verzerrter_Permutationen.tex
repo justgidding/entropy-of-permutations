@@ -1,0 +1,298 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=26mm,bottom=23mm,headsep=5mm,footskip=11mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\usepackage{xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{172631}
+\definecolor{teal}{HTML}{186564}
+\definecolor{muted}{HTML}{4B5D65}
+\definecolor{rulecol}{HTML}{A9C5C2}
+\definecolor{boxcol}{HTML}{EFF6F4}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Entropie verzerrter Permutationen},pdfsubject={Scharfe führende Konstante bei transitiven Paarmehrheiten und quadratische Schranke für allgemeine Turniere},pdfauthor={Bjoern Z. (Projektinitiator)},pdfkeywords={Permutationen, Shannon-Entropie, partielle Ordnungen, 1/3-2/3-Vermutung}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}Entropie verzerrter Permutationen}
+\fancyhead[R]{\sffamily\small\color{muted}Arbeitsmanuskript}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Forschungsprojekt zu ausgeglichenen Paaren\enspace·\enspace29. November 2026}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecol}\leaders\hrule height\headrulewidth\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.0pt plus 0.5pt minus 0.3pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Sec}[2]{\phantomsection\pdfbookmark[0]{#2}{sec#1}\noindent{\sffamily\large\color{teal}\bfseries #1\quad #2\par}\vspace{2pt}}
+\newcommand{\subt}[1]{\par\smallskip{\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\tagg}[1]{\textsf{\color{teal}\bfseries #1}}
+\newcommand{\Pp}{\mathbb P}\newcommand{\E}{\mathbb E}\newcommand{\id}{\mathrm{id}}
+\newcommand{\refitem}[3]{\par\noindent\hangindent=7mm\hangafter=1\makebox[7mm][l]{\color{teal}\sffamily\bfseries[#1]}#2\enspace\href{#3}{\textsf{Quelle öffnen}}}
+\newcommand{\qedmark}{\hfill\ensuremath{\square}}
+\newcommand{\resbox}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{boxcol}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[L]{\sffamily\footnotesize\color{muted}Forschungsprojekt zu ausgeglichenen Paaren\enspace·\enspace29. November 2026}\fancyfoot[R]{\sffamily\small\color{teal}\thepage}}
+\linespread{1.015}\begin{document}
+\hyphenation{Summen Intervalle ganz-zahligen allgemeinen Mehrheiten bewiesen Momenten-folgen}
+\color{ink}\raggedbottom
+\thispagestyle{first}\phantomsection\pdfbookmark[0]{Fragestellung und Hauptsätze}{start}
+{\sffamily\small\bfseries\color{teal}MATHEMATISCHES ARBEITSMANUSKRIPT\hfill{\mdseries\color{muted}Initiiert von Bjoern~Z.}\par}
+\vspace{5pt}
+{\fontsize{30}{34}\selectfont\bfseries Entropie verzerrter\\Permutationen\par}
+\vspace{4pt}
+{\sffamily\large\color{muted}Was verraten die Wahrscheinlichkeiten einzelner Paarvergleiche über die ganze Reihenfolge?\par}
+\vspace{7pt}
+
+Eine zufällige Reihenfolge auf $k$ Namen kann auf $k!$ verschiedene Arten ausfallen. Wie viel Unsicherheit bleibt, wenn bei jedem Paar eine Richtung häufiger eintritt als die andere? Wir messen die verbleibende Unsicherheit durch die Shannon-Entropie
+\[
+H(X)=-\sum_{\pi\in S_k}\Pp(X=\pi)\ln\Pp(X=\pi).
+\]
+Alle Logarithmen sind natürlich, $0\ln0=0$. Die uniforme Verteilung $U_k$ hat die maximal mögliche Entropie $\ln(k!)$. Wir schreiben $i\prec_X j$, wenn $i$ in der gezogenen Reihenfolge vor $j$ steht.
+
+\resbox{\tagg{Satz 1 · Feste Referenzreihenfolge.}
+Sei $0\le e<1/2$ fest. Unter allen Gesetzen auf $S_k$, die jedes Paar einer vorgegebenen Reihenfolge mit Wahrscheinlichkeit höchstens $e$ umkehren, gilt
+\[
+\lim_{k\to\infty}\ \sup_X\frac{H(X)}{\ln(k!)}=2e .
+\]
+Für $e=1/3$ können also höchstens zwei Drittel der maximalen Entropie im führenden Term erhalten bleiben. Eine Beispielverteilung erreicht diesen Anteil asymptotisch.}
+
+\tagg{Satz 2 · Beliebige Mehrheitsrichtungen.} Sei $0<\delta\le1/2$ fest und sei für jedes Paar $|\Pp(i\prec_X j)-1/2|\ge\delta$. Dann gilt gleichmäßig in $X$
+\[
+\limsup_{k\to\infty}\ \sup_X\frac{H(X)}{\ln(k!)}\le 1-4\delta^2.
+\]
+Die Mehrheiten dürfen gerichtete Kreise bilden. Im transitiven Fall ist der optimale Verlust nach Satz~1 genau $2\delta$, mit $e=1/2-\delta$. Für allgemeine Mehrheiten bleibt die optimale Konstante offen.
+
+\tagg{Anwendung · Lineare Erweiterungen.} Für die Reihenfolge markierter Elemente einer partiellen Ordnung verbessert Satz~3 die obere Grenze auf $O(k\ln\ln(k+2))$, wenn jedes markierte Paar die Drittelschranke verfehlt. Der zugehörige Anteil an $\ln(k!)$ geht gegen null.
+\newpage
+
+\Sec{1}{Ein Rang aus fehlerhaften Vergleichsantworten}
+Der Kern des Beweises ist eine einzelne Einfügung. Unter $q$ möglichen Positionen sei der wahre Rang $R$ gleichverteilt. Aus einer Beobachtung $Y$ lesen wir für jede Schwelle $j=1,\ldots,q-1$ ein Bit $D_j(Y)$ ab. Für alle $r,j$ gelte
+\begin{equation}
+\Pp\!\left(D_j(Y)\ne \mathbf 1_{\{R>j\}}\mid R=r\right)\le e. \label{eq:bit}
+\end{equation}
+Die Fehler dürfen beliebig voneinander abhängen.
+
+\tagg{Lemma 1.} Für jedes $e$, das \eqref{eq:bit} erfüllt, wähle $0<a<1/2$ und setze $T_0=0$ sowie
+\[
+T_s=\sum_{d=1}^s\left[(1-e)\ln(1-a/d)+e\ln(1-(1-a)/d)\right].
+\]
+Die gegenseitige Information $I(R;Y)=H(R)-H(R\mid Y)$ erfüllt
+\begin{equation}
+I(R;Y)\ge J_q(a,e):=\ln q+\frac2q\sum_{s=0}^{q-1}T_s. \label{eq:J}
+\end{equation}
+
+\textit{Beweis.} Setze $x_j=j+a$ bei $D_j=1$ und $x_j=j+1-a$ bei $D_j=0$. Zwischen zwei aufeinanderfolgenden ganzen Zahlen liegt genau ein $x_j$. Definiere
+\[
+v_r(Y)=\frac{\prod_{j=1}^{q-1}(r-x_j)}{\prod_{1\le i\le q,\,i\ne r}(r-i)}.
+\]
+Zähler und Nenner haben gleich viele negative Faktoren. Alle $v_r$ sind daher positiv. Sie summieren sich zu eins, wie die Partialbruchzerlegung zeigt:
+\[
+\frac{\prod_{j=1}^{q-1}(z-x_j)}{\prod_{i=1}^{q}(z-i)}=\sum_{r=1}^{q}\frac{v_r}{z-r}.
+\]
+Multipliziere mit $z$ und lasse $z\to\infty$. In der Anwendung nimmt $Y$ nur endlich viele Werte an. Für jedes $y$ mit $\Pp(Y=y)>0$ ist die relative Entropie des bedingten Ranggesetzes gegenüber $v(y)$ nichtnegativ. Die Kreuzentropieschranke gilt also für jedes solche $y$ einzeln. Mitteln über $Y$ ergibt $H(R\mid Y)\le-\E\ln v_R(Y)$.
+
+Für $j<r$ paare den Zählerfaktor mit $r-j$, für $j\ge r$ mit $r-(j+1)$. Bei Nennerbetrag $d$ lautet der Faktor im Betrag $1-a/d$ bei richtiger Antwort und $1-(1-a)/d$ bei falscher. Der erste ist größer, da $a<1/2$ gilt. Bedingt auf $R=r$ liefert \eqref{eq:bit} nach Summation der Logarithmen mindestens $T_{r-1}+T_{q-r}$. Mitteln über den uniformen Rang beweist \eqref{eq:J}.\qedmark
+
+\subt{Ein Zahlenbeispiel}
+Bei $q=3$ und $a=1/4$ können die beiden beobachteten Bits $(0,1)$ lauten. Kein Rang erfüllt beide Antworten. Die Zwischenpunkte sind dann $7/4$ und $9/4$. Die Formel gibt trotzdem die Wahrscheinlichkeiten $(15/32,\,1/16,\,15/32)$.
+\newpage
+
+\Sec{2}{Von einem Rang zur vollständigen Permutation}
+Wir dürfen die Referenzreihenfolge als $(1,\ldots,k)$ wählen. Benenne alle ursprünglichen Namen durch eine unabhängig und uniform gewählte Bijektion $\tau$ um. Nenne die umbenannte Referenzreihenfolge $\Sigma$ und das entsprechend umbenannte beobachtete Wort $Y=\tau(X)$. Beide sind einzeln uniform auf $S_k$. Bei gegebenem $\Sigma$ ist die Umbenennung fest. Somit gilt
+\begin{equation}
+I(\Sigma;Y)=\ln(k!)-H(X)=:\mathcal D_k(X). \label{eq:I}
+\end{equation}
+Der Ausdruck $\mathcal D_k(X)$ ist die relative Entropie des Gesetzes von $X$ bezüglich $U_k$.
+
+Rekonstruiere $\Sigma$, indem die neuen Namen $1,2,\ldots,k$ der Reihe nach eingefügt werden. Seien $R_q$ der wahre Einfügerang von $q$ und $B_{q-1}$ die bereits bekannte wahre Reihenfolge der ersten $q-1$ Namen. Fixiere $B_{q-1}=b$. Unter diesem bedingten Gesetz ist $R_q$ uniform auf $[q]$. Es gilt $D_j(Y,b)=1$ genau dann, wenn $q$ in $Y$ hinter dem $j$-ten Namen von $b$ steht. Bei festem $\Sigma$ ist das ursprüngliche Paar bestimmt und seine Fehlerwahrscheinlichkeit höchstens $e$. Mitteln über die mit $b,R_q=r$ verträglichen $\Sigma$ gibt \eqref{eq:bit} für das bedingte Gesetz. Wende Lemma~1 auf dieses Gesetz an und mittle über $b$. Die Informationskettenregel ergibt
+\begin{equation}
+\mathcal D_k(X)=\sum_{q=2}^{k} I(R_q;Y\mid B_{q-1})
+  \ \ge\sum_{q=2}^{k}J_q(a_q,e) . \label{eq:sum}
+\end{equation}
+Hier darf der Parameter $a_q\in(0,1/2)$ beim Einfügen jedes Namens neu gewählt werden. Der Lean-Beweis von \eqref{eq:sum} entfernt den Namen an einer gleichverteilt gewählten Referenzposition und führt Induktion über die Wortlänge.
+
+\subt{Eine endliche Abschätzung}
+Bei festem $a$ schreibe $\beta=(1-e)a+e(1-a)$ und $C=-(1-e)\ln(1-a)-e\ln a$. Der erste Faktor auf jeder nichtleeren Seite des Rangs kostet im erwarteten negativen Logarithmus höchstens $C$. Für $0\le e\le1$ sind $1-e,e$ nichtnegative Gewichte. Für $d\ge2$ gilt durch Konvexität in $x\in[0,1]$
+\[
+-\ln(1-x/d)\le x\ln\big(d/(d-1)\big).
+\]
+Nach Teleskopieren kostet eine Seite der Länge $s\ge1$ höchstens $C+\beta\ln s$. Über alle $q$ möglichen Ränge gemittelt, summieren sich die beiden Seiten auf höchstens
+\[
+2C(1-1/q)+\frac{2\beta}{q}\ln((q-1)!)
+\ \le\ 2(C-\beta)(1-1/q)+2\beta\ln q .
+\]
+Hier wurde $\ln((q-1)!)\le\int_1^q\ln x\,dx$ benutzt. Wegen $C\ge\beta$ ergibt die Summe über $q$ in \eqref{eq:sum}
+\begin{equation}
+\mathcal D_k(X)\ge (1-2e)(1-2a)\ln(k!)-2(C-\beta)(k-1). \label{eq:finite}
+\end{equation}
+\newpage
+
+\Sec{3}{Schärfe und Gewicht eines einzelnen Paarvergleichs}
+Für festes $a$ verschwindet der letzte Term von \eqref{eq:finite} nach Division durch $\ln(k!)$ im Grenzwert $k\to\infty$. Lasse anschließend $a\downarrow0$. So folgt der obere Grenzwert $2e$ für die normierte Entropie aus Satz~1. Eine endliche Fassung erhält man für $k\ge8$ durch $a=1/\ln k$. Es gilt $C=e\ln\ln k+O(1)$ und $\ln(k!)\le k\ln k$, also
+\[
+H(X)\le 2e\ln(k!)+2ek\ln\ln k+O(k),
+\]
+mit absoluter Konstante im Restterm.
+
+\tagg{Beispiel zur Schärfe.} Wähle mit Wahrscheinlichkeit $1-2e$ exakt die Referenzreihenfolge und mit Wahrscheinlichkeit $2e$ eine uniforme Permutation. Jedes Paar kehrt sich mit Wahrscheinlichkeit $e$ um. Konkavität der Entropie liefert $H(X)\ge2e\ln(k!)$. Zusammen mit der oberen Schranke beweist dies den Grenzwert in Satz~1. Für $e=1/3$ wird in einem Drittel der Ziehungen die Referenz, in den übrigen zwei Dritteln uniform gewählt. Diese Mischung liefert die bekannte obere Grenze für den möglichen Verlustkoeffizienten [1, 2].\qedmark
+
+\subt{Eine beliebige Referenz}
+Für Satz~2 wählen wir zunächst irgendeine Referenz, benennen deren Namen entlang der Liste $1,\ldots,k$ und schreiben $p_{ij}=\Pp(j\prec_X i)$ für $i<j$. Für den Abstand $D\ge1$ definieren wir zwei Gewichte
+\begin{align*}
+u_a(D)&=\frac{2}{D(D+1)}\sum_{d=1}^D d\ln\frac d{d-a},\\
+v_a(D)&=\frac{2}{D(D+1)}\sum_{d=1}^D d\ln\frac{d-a}{d-1+a}.
+\end{align*}
+
+\tagg{Lemma 2.} Für jedes Gesetz und jede Referenzordnung gilt
+\begin{equation}
+H(X)\le\sum_{i<j}\left[u_a(j-i)+p_{ij}v_a(j-i)\right]. \label{eq:weight}
+\end{equation}
+
+\textit{Beweis.} Die bedingte Entropie $H(\Sigma\mid Y)=H(X)$ ist durch die Summe der erwarteten negativen Logarithmen der Ranggewichte beschränkt, wie auf Seite~2. Jedes ursprüngliche Paar liefert genau einen Faktor, beim später eintreffenden seiner beiden Namen. Die Ankunftsfolge ist unabhängig von $X$ und uniform. Im Referenzintervall $[i,j]$ liegen $D+1$ Namen. Die beiden Ankunftspositionen der Endpunkte bilden eine uniforme Zweiermenge. Die spätere Position ist $d+1$, also $\Pp(d=h)=2h/[D(D+1)]$ für $1\le h\le D$. Genau $d-1$ innere Namen sind dann schon eingefügt. Das ursprüngliche Paar wird mit Wahrscheinlichkeit $p_{ij}$ umgekehrt, unabhängig von $d$. Sein erwarteter Beitrag ist damit genau der Summand in \eqref{eq:weight}.\qedmark
+\newpage
+
+\Sec{4}{Optimale Referenz bei zyklischen Mehrheiten}
+Für eine festgelegte Referenz nenne $b_{ij}=\Pp(i\prec_X j)-1/2$ die gerichtete Abweichung. Wähle unter allen Referenzen eine, die die Summe der Abweichungen aller in ihr vorwärts gerichteten Paare maximiert. Diese gewichtete Kemeny-Ordnung bleibt auf jedem ihrer zusammenhängenden Intervalle $I$ optimal. Ein Umsortieren des Intervalls lässt die Orientierung jedes anderen Paars unverändert.
+
+Als alternative Ordnung auf $I$ darf man die Einschränkung einer unabhängigen Ziehung aus dem Gesetz von $X$ benutzen. Ihr erwarteter Beitrag für $i<j$ ist $b_{ij}(1/2+b_{ij})-b_{ij}(1/2-b_{ij})=2b_{ij}^2$. Daher gilt auf jedem Intervall
+\begin{equation}
+\sum_{i<j\,\in I}\big(b_{ij}-2b_{ij}^2\big)\ge0. \label{eq:int}
+\end{equation}
+
+\subt{Von Intervallen zu Abstandsgewichten}
+Für jede nichtnegative fallende, diskret konvexe Nullfolge $f(1),f(2),\ldots$ gilt
+\[
+f(D)=\sum_{\ell>D}(\ell-D)\,[f(\ell-1)-2f(\ell)+f(\ell+1)] .
+\]
+Dies folgt durch zweifaches Teleskopieren der nichtnegativen Differenzen. Äquivalent schreibt man $f(D)=\sum_{t\ge D}(f(t)-f(t+1))$ und expandiert jede erste Differenz erneut. Alle Summanden der entstehenden Doppelreihe sind nichtnegativ, daher darf man die Summen vertauschen. Betrachte für jede Länge $\ell$ alle auf $[1,k]$ zugeschnittenen ganzzahligen Intervalle dieser Länge. Ein Paar im Abstand $D$ liegt dabei genau $(\ell-D)_+$-mal in einem Intervall, auch am Rand der Liste. Addiere \eqref{eq:int} mit den nichtnegativen zweiten Differenzen als Koeffizienten. Damit
+\begin{equation}
+\sum_{i<j} b_{ij}f(j-i)\ \ge\ 2\sum_{i<j} b_{ij}^2 f(j-i).\label{eq:tri}
+\end{equation}
+
+\subt{Warum das nötige Gewicht konvex ist}
+Integration der Logarithmen in der Definition von $v_a$ liefert exakt
+\[
+v_a(D)=2\int_a^{1-a}\frac1{D+1}
+\left(1+\frac{x}{D}\sum_{d=1}^{D}\frac1{d-x}\right)dx .
+\]
+Die Faktoren des Integranden sind positive Mischungen der Folgen $t^{D-1}$ auf $[0,1]$. Für den ersten gilt $1/(D+1)=\int_0^1 t^{D-1}t\,dt$. Für den zweiten benutze $1/(d-x)=\int_0^1 t^{d-1}t^{-x}\,dt$ und
+\[
+\frac1D\sum_{d=1}^{D}t^{d-1}=\frac1{1-t}\int_t^1 u^{D-1}\,du.
+\]
+Produkte und positive Summen solcher Mischungen bleiben Momentenfolgen. Jede ist fallend und diskret konvex, weil $t^{D-1}(1-t)^2\ge0$. Weiter ist $v_a(D)=O_a(1/D)$, direkt aus der Integralformel und $1/(d-x)\le1/a$. Damit ist \eqref{eq:tri} auf $v_a$ anwendbar.
+\newpage
+
+\Sec{5}{Die quadratische Schranke und ihre Folge für Antiketten}
+Unter der Annahme von Satz~2 gilt $b_{ij}^2\ge\delta^2$. Setze $p_{ij}=1/2-b_{ij}$ in \eqref{eq:weight} ein und wende \eqref{eq:tri} auf $v_a$ an. Mit $e_*=1/2-2\delta^2$ erhält man
+\[
+H(X)\le\sum_{i<j}\left[u_a(j-i)+e_*v_a(j-i)\right].
+\]
+Für $0\le e\le1$ betrachte ein Hilfsgesetz, das mit Wahrscheinlichkeit $e$ die umgekehrte, sonst die gewählte Referenz ausgibt. Dann ist $p_{ij}=e$ für alle Paare. Zähle die erwartete Summe der negativen Logarithmen der Ranggewichte zweimal. Nach Paaren liefert der Beweis von Lemma~2 die linke Seite. Nach Einfügungen kostet Rang $r$ bei Schritt $q$ im Mittel genau $-T_{r-1}-T_{q-r}$, da jeder Vergleich auch bei festem Einfügeverlauf Fehlerwahrscheinlichkeit $e$ hat. Der Rang ist uniform. Mit $T_s$ aus Lemma~1 folgt
+\[
+\sum_{i<j}\big[u_a(j-i)+e\,v_a(j-i)\big]
+ =-\sum_{q=2}^k\frac{2}{q}\sum_{s=0}^{q-1}T_s .
+\]
+Setze hier $e=e_*\in[0,1]$ ein. Die Abschätzung auf Seite~3 vor \eqref{eq:finite} gilt damit für dieselbe Summe und liefert \eqref{eq:finite} mit $e_*$. Erst $k\to\infty$, dann $a\downarrow0$ liefert den Verlust $1-2e_*=4\delta^2$ und beweist Satz~2.\qedmark
+
+Für $a=1/4$ wächst $2(C-\beta)$ linear im eingesetzten Fehleranteil. Bei $1/2$ beträgt es $-\ln(3/16)-1<0{,}68$. Insbesondere gilt für jedes $k\ge2$
+\begin{equation}
+\mathcal D_k(X)\ge 2\delta^2\ln(k!)-0{,}68(k-1). \label{eq:nonas}
+\end{equation}
+
+\subt{Anwendung auf die 1/3--2/3-Vermutung}
+Sei $A$ eine Antikette mit $k$ Marken in einer endlichen partiellen Ordnung $P$. Ziehe eine lineare Erweiterung von ganz $P$ uniform und lies nur die Reihenfolge $X_A$ der Marken ab. Falls kein Paar von $A$ eine Richtungswahrscheinlichkeit in $[1/3,2/3]$ hat, tritt die Mehrheitsrichtung jedes Paars mit Wahrscheinlichkeit \emph{strikt} größer als $2/3$ auf. Ein gerichtetes Dreieck hätte somit im Mittel mehr als zwei erfüllte Bögen, obwohl in jedem Wort höchstens zwei seiner Bögen erfüllt werden. Die Orientierung enthält folglich kein gerichtetes Dreieck und ist transitiv. Satz~1 mit $e=1/3$ erzwingt
+\[
+\mathcal D_k(X_A)\ge (1/3-o(1))\ln(k!).
+\]
+Dies bietet ein Kriterium für den Beweisansatz. Zeigt die Außenstruktur von $P$, dass die Reihenfolge einer großen markierten Antikette ein kleineres Entropiedefizit hat, erzwingt das ein ursprüngliches Drittelpaar in dieser Antikette. Sogar ein nahezu faires Paar folgt bei $\mathcal D_k(X_A)=O(k)$ unmittelbar aus \eqref{eq:nonas}, denn der kleinste Abstand einer Paarwahrscheinlichkeit von $1/2$ ist dann $O(1/\sqrt{\ln k})$.
+
+Der allgemeine Beweis müsste eine geeignete Antikette oder ein entsprechendes Paar in jeder endlichen Nichtkette nachweisen. Die Entropiesätze allein liefern diese Auswahl bisher nicht. Die beiden folgenden Seiten zeigen, wie die Geometrie linearer Erweiterungen die bei beliebigen Permutationsgesetzen mögliche Entropie weiter einschränkt.
+\newpage
+
+\Sec{6}{Was sich für lineare Erweiterungen verschärft}
+Die Beispielmischung auf Seite 4 ist ein beliebiges Permutationsgesetz. Die Reihenfolge markierter Elemente in einer uniform gezogenen linearen Erweiterung besitzt zusätzliche geometrische Struktur. Im Bereich der Drittelvermutung führt diese Struktur zu einer wesentlich kleineren Entropie.
+
+\tagg{Satz 3 · Markierte Elemente einer partiellen Ordnung.} Sei $0<q_0<\mathrm e^{-1}$ fest. Seien $k\ge2$ Elemente einer beliebigen endlichen partiellen Ordnung $P$ markiert. Bei jedem markierten Vergleich sei die seltenere Orientierung höchstens $q_0$-wahrscheinlich. Für die Reihenfolge $X_A$ der markierten Elemente gilt dann
+\begin{equation}
+H(X_A)\le \kappa_{q_0}\,k\big[1+\ln\ln(k+2)\big]. \label{eq:geom}
+\end{equation}
+Die Konstante hängt nur von $q_0$ ab und ist damit unabhängig von der Zahl der unmarkierten Elemente. Insbesondere geht bei $q_0=1/3$ die normierte Entropie $H(X_A)/\ln(k!)$ gleichmäßig gegen null. Auch vergleichbare Marken sind zugelassen.
+
+\textit{Beweis.} Ziehe einen Punkt $T$ uniform im Ordnungspolytop
+\[
+\mathcal O(P)=\big\{t\in[0,1]^P:t_x\le t_y\text{ falls }x<_P y\big\}.
+\]
+Die Koordinatenreihenfolge ist eine uniforme lineare Erweiterung. Jedes zulässige Wort beschreibt einen Simplex desselben Volumens [4]. Jede Differenz zweier verschiedener Koordinaten hat als eindimensionale Projektion eine logkonkave Dichte. Für diese Dichte sind auch die Verteilungs- und die Überlebensfunktion logkonkav, nach dem Marginalisierungssatz von Prékopa [6, Satz~6], siehe auch Brascamp und Lieb [5].
+
+\subt{Die Größe eines typischen Vorzeichens}
+Für logkonkave Dichten mit Mittel $\mu$ und Standardabweichung $\sigma>0$ zeigen Aires, Chan, Pak und Panova [7, Lemma~5.2, (5.1)] die verwandte Schranke $\min\{\Pp(V<0),\Pp(V>0)\}\ge \mathrm e^{-1}-|\mu|/\sigma$. Wir leiten hier zusätzlich das für den Beweis benötigte Vorzeichen von $\mu$ her.
+
+Orientiere eine Differenz $V$ so, dass $\rho=\Pp(V<0)\le q_0$. Für $\rho>0$ tragen beide Halbachsen positive Masse, also liegt $0$ im Inneren des intervallförmigen Trägers. Die logkonkave Dichte $f$ ist dort stetig und positiv. Daher ist $F$ bei null differenzierbar mit $F'(0)=f(0)>0$. Für $t=f(0)/\rho$ liefert die Tangente an $\ln F$ die Ungleichung $F(s)\le \rho\exp(ts)$. Integrieren über $s<0$ bzw. über $0<s<\ln(1/\rho)/t$ ergibt
+\[
+\E V_-\le \rho/t,\qquad \E V_+\ge [\ln(1/\rho)-1+\rho]/t.
+\]
+Also ist $\mu=\E V>0$, und $\E|V|\le K\mu$ mit $K=1+2q_0/[\ln(1/q_0)-1]$. Bei $\rho=0$ gilt dies direkt.
+
+Für $V$ und $-V$ hat die jeweilige Überlebensfunktion bei $-4K\mu$ nach Markov Wert mindestens $3/4$ und bei $4K\mu$ höchstens $1/4$. Logkonkavität setzt diese Abnahme nach rechts exponentiell fort. Es gibt damit Konstanten $\lambda,\kappa>0$, nur von $q_0$ abhängig, mit
+\begin{equation}
+\Pp(|V|>u\mu)\le \kappa\exp(-\lambda u)\qquad (u\ge0). \label{eq:tail}
+\end{equation}
+\newpage
+
+\Sec{7}{Einfügen bei fast gleichen erwarteten Zeiten}
+Für eine weitere Koordinatendifferenz $W$ mit $\nu=\E W>0$ schreiben wir $f_W$ für ihre Dichte und $S(s)=\Pp(W>s)$. Bei $s<\nu$ und $f_W(s)>0$ stützt die Tangente an $\ln S$ den Graphen von oben. Für $u\ge0$ folgt $S(s+u)\le S(s)\exp[-uf_W(s)/S(s)]$. Somit
+\[
+\nu-s\le \E(W-s)_+\le S(s)^2/f_W(s),\qquad
+\Pp(|W|\le h)\le \frac{2h}{\nu-h}\quad(0<h<\nu).
+\]
+Für die letzte Ungleichung genügt die soeben erhaltene Dichteobergrenze $f_W(s)\le1/(\nu-s)$ fast überall im Intervall $[-h,h]$.
+
+Sortiere die gegenwärtig markierten $m$ Namen nach ihren erwarteten Zeiten. Diese sind paarweise verschieden, wie der Vorzeichenschritt auf Seite~7 zeigt. Wähle ein Paar $x,y$ mit kleinstem Abstand $d=|\E T_y-\E T_x|>0$ und bei Gleichstand nach einer festen Regel. Hat eine dritte Marke $z$ in dieser Liste Indexabstand $j$ von $x$, so ist $\nu=|\E T_z-\E T_x|\ge jd$. Orientiere $V=T_y-T_x$ und $W=T_z-T_x$ jeweils so, dass ihr Mittel positiv ist.
+
+Steht $z$ im gezogenen Wort zwischen $x$ und $y$, folgt $|W|\le|V|$. Für $u=L\ln(j+1)$ mit festem $L\ge 2/\lambda$ liefert die Vereinigung der Ereignisse $|V|>ud$ und $|W|\le ud$ bei $u<j$ die Schranke
+\[
+\Pp(z\text{ zwischen }x,y)\le \kappa\exp(-\lambda u)+\frac{2u}{j-u}
+\le B\frac{\ln(\mathrm e+j)}{1+j}.
+\]
+Für hinreichend großes $j$ gilt $u\le j/2$. Die endlich vielen übrigen $j$ werden über die triviale Wahrscheinlichkeitsschranke eins einbezogen. Für jeden Abstand $j$ gibt es höchstens zwei Namen. Der absolute Rangabstand $D$ von $x,y$ unter den $m$ Marken ist eins plus die Zahl zwischenliegender Marken. Es folgt $\E D\le G[1+\ln^2(m+2)]$.
+
+Entferne nur die Markierung von $x$. Aus dem kürzeren Markenwort, dem Vorzeichen des Rangabstands zu $y$ und seinem Betrag $D$ lässt sich das längere Wort rekonstruieren. Für einen positiven ganzzahligen Betrag mit Mittel $M$ gilt $H(D)\le1+\ln M$. Dies folgt für $M>1$ durch den Entropievergleich mit der geometrischen Verteilung vom Mittel $M$, da $(M-1)\ln(M/(M-1))\le1$; bei $M=1$ ist $D$ konstant. Da $1+\ln M$ in $M$ wächst, darf man für $M$ auch die obere Schranke für $\E D$ einsetzen. Das Vorzeichen kostet höchstens $\ln2$. Die zusätzliche bedingte Entropie beträgt also $O_{q_0}(1+\ln\ln(m+2))$. Iteriere die deterministische Markenauswahl bis zu einer Marke. Das Verteilungsgesetz auf dem vollen Polytop bleibt dabei dasselbe. Die Entropiekettenregel liefert \eqref{eq:geom}.\qedmark
+
+\newpage
+\Sec{8}{Einordnung und Quellen}
+\fontsize{10.6}{11.85}\selectfont\setlength{\parskip}{1.5pt}
+Leighton und Moitra [1] behandelten den Entropieverlust, wenn sich alle Mehrheitsrichtungen in einer festen Reihenfolge anordnen lassen. Ihre Mischung mit einer uniformen Permutation gibt eine Obergrenze für den optimal erzwingbaren Verlust. Acan, Devlin und Kahn [2] bewiesen eine Entropielücke auch für ein beliebiges Mehrheitsturnier. Im transitiven Fall liefert ihr Satz~2 einen Verlust mit Koeffizient $\delta^2/8$ gegenüber $k\log_2 k$. In ihrer Einleitung nennen sie den Koeffizienten $2\delta$ als Grenze aus der Beispielmischung.
+
+Satz~1 dieses Manuskripts erreicht diese Grenze im führenden Term. Satz~2 liefert für allgemeine Turniere einen quadratischen Verlust. Ein Vergleich der Koeffizienten bleibt vom gewählten Logarithmus unverändert, weil sich die Entropie und ihr Referenzwert um denselben Faktor ändern und $\ln(k!)\sim k\ln k$ gilt.
+
+Die algebraische Konstruktion in Lemma~1 ist eine klassische Eigenschaft ineinandergreifender Stützstellen. Positive, auf eins normierte Residuen erscheinen auch in der diskreten Markov--Krein-Korrespondenz [3]. Hier gehen diese Gewichte in die Auswertung fehlerhafter Schwellenvergleiche ein.
+
+Für Satz~3 liegt das Paarresultat von Aires, Chan, Pak und Panova [7, Proposition~6.2] nahe. Jede Antikette $B$ mit $|B|\ge2$ enthält ein Paar mit Balance mindestens $\mathrm e^{-1}-4\sqrt3\,H(B)/|B|^2$. Dabei ist $H(B)$ die Spannweite der erwarteten Ränge in $B$. Für $X\subseteq P$ zeigen Aires und Kahn [8, Theorem~2.10] bei $\sum_{x\in X}\mathrm{win}(x)/n\to\infty$ die Existenz eines Paars in $X$ mit Balance $>1/\mathrm e-o(1)$. Hier ist $n=|P|$ die Größe der ganzen Ordnung und $\mathrm{win}(x)$ die erwartete Differenz der begrenzenden Nachfolger- und Vorgängerränge, mit Randwerten $n+1$ und $0$. Ihr Korollar~5.1(c) gibt für verschiedene $x,y$ und $\varepsilon>0$ die Antikonzentration $\Pp(|T_x-T_y|\le\varepsilon\,\mathrm{Win}(x)/12)<\varepsilon$, mit $\mathrm{Win}(x)=\mathrm{win}(x)/(n+1)$. Diese Ergebnisse betreffen einzelne Paare. Satz~3 beschränkt die Entropie der gesamten Reihenfolge der Marken.
+
+\subt{Prüfstand}
+\begingroup\fontsize{9.6}{10.7}\selectfont
+Die Rangfaktoren, die Konditionierung nach der zufälligen Umbenennung und der Intervallschritt bei allgemeinen Mehrheiten wurden im Projekt unabhängig nachgerechnet. Endliche Beispiele mit zyklischen Mehrheiten und exakte rationale Kontrollen der Ranggewichte ergänzen die schriftlichen Beweise. Satz~3 wurde bei der Fortführung des Projekts hergeleitet. Die Prüfung war KI-gestützt. In Lean~4 mit mathlib~v4.36.0 sind bewiesen: die Ranggewichte, Lemma~1 sowie die Ungleichungen \eqref{eq:sum} und \eqref{eq:finite} für jedes Gesetz, das jedes Paar einer festen Referenz höchstens mit Wahrscheinlichkeit $e$ umkehrt, \eqref{eq:sum} auch mit schrittabhängigem $a_q$. Lemma~2, \eqref{eq:weight}, gilt für jede Referenz. Wie bei \eqref{eq:sum} entfernt die Induktion einen gleichverteilt gewählten Namen. Lean beweist die Summenidentität von Seite~6. Für $e\in[0,1]$ folgt \eqref{eq:finite} in Lean aus der Paarsummenschranke. Eine Referenz genügt für \eqref{eq:int} auf allen Intervallen und für \eqref{eq:tri}. Für $v_a$ zeigt Lean Nichtnegativität direkt, Monotonie und diskrete Konvexität durch die Rekursion des gewichteten Mittels statt über die Momentenfolgen von Seite~5. Bewiesen sind die Paarschranke, \eqref{eq:finite} mit $e_*$, Satz~2 und \eqref{eq:nonas}. Mit Satz~1 (Grenzübergang und Schärfebeispiel) und Satz~3 sind alle Sätze, Lemmata und nummerierten Ungleichungen in Lean bewiesen. Der dichtefreie Beweis verwendet Brunn--Minkowski für Halbraumschnitte des Ordnungspolytops anstelle von Prékopas Marginalisierungssatz und gewinnt die Kleinballabschätzung aus einer Sekante. Der Lean-Beweis von Prékopa--Leindler stammt von Jonathan Ho~[9]. Eine unabhängige fachliche Begutachtung steht aus. Die Literaturpriorität bleibt offen. Dieses Manuskript enthält keine Behauptung zur Erstveröffentlichung.
+
+\par\endgroup
+\subt{Literatur}
+\fontsize{9.6}{10.6}\selectfont\setlength{\parskip}{0.3pt}
+\refitem{1}{Tom Leighton und Ankur Moitra. \textit{On Entropy and Extensions of Posets}. Manuskript, 2011. Insbesondere die Konstruktion im Beweis von Claim~4.14.}{https://people.csail.mit.edu/moitra/docs/poset.pdf}
+
+\refitem{2}{Hüseyin Acan, Pat Devlin und Jeff Kahn. \textit{Proof of an entropy conjecture of Leighton and Moitra}. Journal of Combinatorial Theory, Series A, Band~161. Sätze~1 und~2, arXiv:1701.04321v2.}{https://arxiv.org/pdf/1701.04321}
+
+\refitem{3}{Jacques Faraut und Faiza Fourati. \textit{Markov-Krein transform}. Manuskript, April 2014, Darstellung der endlichen verschachtelten Stützstellen auf S.~25--26.}{https://webusers.imj-prg.fr/~jacques.faraut/Markov-Krein.pdf}
+
+\refitem{4}{Richard P. Stanley. \textit{Two Poset Polytopes}. Discrete \& Computational Geometry 1 (1986), 9--23.}{https://math.mit.edu/~rstan/pubs/pubfiles/66.pdf}
+
+\refitem{5}{Herm Jan Brascamp und Elliott H. Lieb. \textit{On extensions of the Brunn-Minkowski and Prékopa-Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation}. Journal of Functional Analysis 22 (1976), 366--389.}{https://doi.org/10.1016/0022-1236(76)90004-5}
+
+\refitem{6}{András Prékopa. \textit{On logarithmic concave measures and functions}. Acta Scientiarum Mathematicarum (Szeged) 34 (1973), 335--343, Satz~6.}{https://acta.bibl.u-szeged.hu/14411/}
+
+\refitem{7}{Max Aires, Swee Hong Chan, Igor Pak und Greta Panova. \textit{Breaking the Infinite Barrier in the $\tfrac13$--$\tfrac23$ Conjecture}. arXiv:2609.30888v2 (2026), Lemma~5.2 und Proposition~6.2.}{https://arxiv.org/pdf/2609.30888v2}
+
+\refitem{8}{Max Aires und Jeff Kahn. \textit{Balancing Extensions in Posets of Large Width}. arXiv:2509.11549v1 (2025), Theorem~2.10 und Korollar~5.1(c).}{https://arxiv.org/pdf/2509.11549v1}
+
+\refitem{9}{Jonathan Ho. \textit{hojonathanho/isoperimetric}. Prékopa--Leindler in Lean, Commit \texttt{29768f8b}.}{https://github.com/hojonathanho/isoperimetric/tree/29768f8beeaf17295cdf3853d37da35d7e2b0a5f}
+
+\end{document}

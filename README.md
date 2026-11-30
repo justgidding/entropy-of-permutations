@@ -1,7 +1,5 @@
 # Entropy of Permutations with Biased Pairwise Comparisons
 
-Project initiated by **Bjoern Z.**
-
 How much randomness can a ranking retain if the order of every pair is biased? This paper gives entropy bounds for random permutations and for the relative order of marked elements in a uniformly sampled linear extension of a finite poset.
 
 **Read the paper:** [English PDF](paper/en/Entropy_of_Permutations_with_Biased_Pairwise_Comparisons.pdf) · [German PDF](paper/de/Entropie_verzerrter_Permutationen.pdf). The LaTeX sources are available in [English](paper/en/Entropy_of_Permutations_with_Biased_Pairwise_Comparisons.tex) and [German](paper/de/Entropie_verzerrter_Permutationen.tex).
@@ -43,3 +41,5 @@ For Theorem 3, the induction [removes one mark at a time](EntropyPerm/Theorem3De
 The paper and formalization were developed with AI assistance. Independent expert review is pending, and priority remains open.
 
 The proof of Theorem 3 uses Jonathan Ho’s Lean formalization of the Prékopa–Leindler inequality. The adapted files retain their original notices. [Upstream source and exact revision](https://github.com/hojonathanho/isoperimetric/tree/29768f8beeaf17295cdf3853d37da35d7e2b0a5f) · [Adaptation notes](HO_SOURCES.md) · [Apache 2.0 license for the Ho modules](LICENSE-Ho-Apache-2.0.txt)
+
+Project initiated by Bjoern Z.

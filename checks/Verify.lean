@@ -1,9 +1,9 @@
-import EntropiePerm
+import EntropyPerm
 
-example : EntropiePerm.Satz1 := EntropiePerm.satz1
-example : EntropiePerm.Satz2 := EntropiePerm.satz2
-example : EntropiePerm.Satz3 := EntropiePerm.satz3
+example : EntropyPerm.Theorem1 := EntropyPerm.theorem1
+example : EntropyPerm.Theorem2 := EntropyPerm.theorem2
+example : EntropyPerm.Theorem3 := EntropyPerm.theorem3
 
-#print axioms EntropiePerm.satz1
-#print axioms EntropiePerm.satz2
-#print axioms EntropiePerm.satz3
+#print axioms EntropyPerm.theorem1
+#print axioms EntropyPerm.theorem2
+#print axioms EntropyPerm.theorem3
